@@ -1,0 +1,88 @@
+services:
+  # =========================================================================
+  # FastAPI Application
+  # =========================================================================
+  app:
+    build: .
+    container_name: 'observability_app'
+    ports:
+      - '5000:5000'
+    environment:
+      - PYTHONUNBUFFERED=1
+    networks:
+      - observability
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  # =========================================================================
+  # Prometheus - Metrics Collection and Storage
+  # =========================================================================
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: 'observability_prometheus'
+    ports:
+      - '9090:9090'
+    volumes:
+      # Mount the Prometheus configuration
+      - ./config/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      # Mount volume for persistent storage of metrics
+      - prometheus_data:/prometheus
+    command:
+      # Run Prometheus with the configuration file and enable admin API
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--storage.tsdb.retention.time=30d'
+      - '--web.enable-lifecycle'
+    networks:
+      - observability
+    restart: unless-stopped
+
+  # =========================================================================
+  # Grafana - Visualization and Dashboarding
+  # =========================================================================
+  grafana:
+    image: grafana/grafana:latest
+    container_name: observability_grafana
+    ports:
+      - '3000:3000'
+    environment:
+      # Set admin credentials (change these in production!)
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_INSTALL_PLUGINS=
+      # Disable login for ease of use in learning environment
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_AUTH_ANONYMOUS_ORG_ROLE=Viewer
+    volumes:
+      # Mount Grafana data for persistence
+      - grafana_data:/var/lib/grafana
+      # Mount datasources configuration
+      - ./config/grafana/datasources:/etc/grafana/provisioning/datasources:ro
+      # Mount dashboards configuration
+      - ./config/grafana/dashboards:/etc/grafana/provisioning/dashboards:ro
+    networks:
+      - observability
+    restart: unless-stopped
+    depends_on:
+      - prometheus
+
+# ============================================================================
+# Networks
+# ============================================================================
+networks:
+  observability:
+    driver: bridge
+
+# ============================================================================
+# Volumes
+# ============================================================================
+volumes:
+  prometheus_data:
+    driver: local
+  grafana_data:
+    driver: local

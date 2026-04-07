@@ -1,0 +1,13 @@
+# FastAPI and Server
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+
+# Prometheus Client
+prometheus-client==0.19.0
+
+# Configuration Management
+pydantic==2.5.0
+pydantic-settings==2.1.0
+
+# Development and optional dependencies
+python-dotenv==1.0.0

@@ -1,0 +1,23 @@
+#Grafana Datasources Provisioning Configuration
+
+#This YAML file automatically configures datasources when Grafana starts.
+#This ensures Prometheus is available without manual setup.
+
+apiVersion: 1
+
+# Delete datasources that are not defined in provisioning config
+deleteDataSourcesFromUI: false
+
+# Configure datasources
+datasources:
+  # Prometheus datasource for metrics
+  - name: Prometheus
+    type: prometheus
+    uid: prometheus-uid
+    url: http://prometheus:9090
+    access: proxy
+    isDefault: true
+    editable: true
+    jsonData:
+      timeInterval: 15s
+    version: 1

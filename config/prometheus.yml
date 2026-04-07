@@ -1,0 +1,50 @@
+# Prometheus Configuration
+# This file configures Prometheus to scrape metrics from the FastAPI application
+
+# Global settings applied to all scrape configs
+global:
+  # How often to scrape targets by default
+  scrape_interval: 15s
+  
+  # How long until a scrape request times out
+  scrape_timeout: 10s
+  
+  # How often to evaluate alert rules
+  evaluation_interval: 15s
+  
+  # The labels to add to all time series collected by this Prometheus instance
+  external_labels:
+    monitor: 'observability-playground'
+    environment: 'learning'
+
+# Alert rules files (optional - for alerting)
+# rule_files:
+#   - 'alert_rules.yaml'
+
+# Scrape configurations
+scrape_configs:
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    # Override scrape interval for this job (optional)
+    scrape_interval: 5s
+    # Static targets (hardcoded)
+    static_configs:
+      - targets: ['localhost:9090']
+    # Metrics path (default is /metrics)
+    metrics_path: '/metrics'
+
+  # FastAPI Application Metrics
+  - job_name: 'fastapi-app'
+    # Scrape this job every 5 seconds for faster metrics collection
+    scrape_interval: 5s
+    # Static targets - the FastAPI service in Docker network
+    static_configs:
+      - targets: ['app:5000']
+    # Path where metrics are exposed
+    metrics_path: '/health/metrics'
+    # Optional: Relabel configs for customizing labels
+    relabel_configs:
+      # Example: Add custom label
+      - source_labels: [__address__]
+        target_label: instance
+        replacement: 'fastapi-app'
