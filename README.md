@@ -8,17 +8,20 @@ A **complete, beginner-friendly observability learning project** featuring a mod
 - [Key Features](#key-features)
 - [Project Structure](#project-structure)
 - [Prerequisites](#prerequisites)
-- [Installation & Setup](#installation--setup)
+- [Installation & Setup](#installation-setup)
 - [Running the Project](#running-the-project)
 - [Accessing the Services](#accessing-the-services)
 - [Understanding the Code](#understanding-the-code)
-- [Configuring Prometheus & Grafana](#configuring-prometheus--grafana)
+- [Configuring Prometheus & Grafana](#configuring-prometheus-grafana)
 - [Creating Dashboards](#creating-dashboards)
 - [Demo Endpoints](#demo-endpoints)
 - [Metrics Explained](#metrics-explained)
 - [Best Practices Used](#best-practices-used)
 - [Troubleshooting](#troubleshooting)
 - [Next Steps](#next-steps)
+- [License](#license)
+- [Contributing](#contributing)
+- [Tips for Learning](#tips-for-learning)
 
 ## 🎯 Overview
 
@@ -871,4 +874,4 @@ Contributions are welcome! Feel free to:
 
 **Happy Monitoring! 📊🚀**
 
-Built by [Faruk AHmad](https://faruk.me) with ❤️ for learning observability
+Built with ❤️ for learning observability
